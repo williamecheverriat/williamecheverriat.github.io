@@ -24,11 +24,33 @@ $navbar-hl: $primary;
 // Comfortable line length (~70 characters).
 $grid-body-width: 700px;
 
+// Wide centred container shared by the Home layout and the navbar contents, so the site name lines up with
+// the Home left column and the search icon with the content's right edge. The gutter is the navbar's existing
+// side spacing (1em navbar padding at the base font size + 0.75rem container padding), so below ~1360px
+// nothing moves.
+$wide-content-width: 1300px;
+$wide-gutter: $font-size-base + 0.75rem;
+
 /*-- scss:rules --*/
 
 // Layout and spacing
 .navbar {
   border-bottom: 1px solid #e6e6e6;
+}
+
+// Navbar contents (all pages): constrained to the same centred width as the Home layout. The bar itself and
+// its border still span the full window; items, fonts and sizes are unchanged.
+.navbar .navbar-container {
+  max-width: calc(#{$wide-content-width} + 1.5rem); // + the container's own 0.75rem padding on each side
+  margin-inline: auto;
+}
+
+// Expanded navbar only: the search button's magnifier sits 8px inside its box; shift the box so the icon
+// itself ends on the content's right edge.
+@include media-breakpoint-up(lg) {
+  .navbar #quarto-search {
+    margin-right: -8px;
+  }
 }
 
 main.content {
@@ -59,9 +81,47 @@ body.hide-description #title-block-header .description {
   display: none;
 }
 
-// Home page profile header
-.profile-header {
-  margin: 1rem 0 2.5rem;
+// Home page: two columns (profile sidebar 28%, main text the rest); they stack on phones (see the
+// max-width: 767.98px block below). The H1 is visually hidden (Bootstrap's .visually-hidden), so Bio is the
+// first visible heading on the right.
+.home-layout {
+  display: grid;
+  grid-template-columns: 28% minmax(0, 1fr);
+  column-gap: 4rem;
+  align-items: start;
+  margin-top: 1rem;
+}
+
+// From tablet width up: break out of Quarto's page column into a centred container of at most
+// $wide-content-width, with $wide-gutter as the minimum side margin (matches the navbar contents above).
+@include media-breakpoint-up(md) {
+  main.content > .home-layout.column-page {
+    grid-column: screen-start / screen-end;
+    width: 100%;
+    max-width: calc(#{$wide-content-width} + 2 * #{$wide-gutter});
+    margin-inline: auto;
+    padding-inline: $wide-gutter;
+  }
+}
+
+// Let the main column shrink instead of overflowing.
+.home-main {
+  min-width: 0;
+}
+
+// Keep Bio and Selected research text at a readable measure (at most ~90 characters per line) in the wide
+// column; headings and their rules still run to the content's right edge.
+.home-main p,
+.home-main ul {
+  max-width: 41rem;
+}
+
+// Start Bio level with the top of the photo instead of the usual 2.5rem heading space.
+.home-main > section:first-child > h2:first-child {
+  margin-top: 0;
+}
+
+.home-sidebar {
   text-align: center;
 
   p {
@@ -78,45 +138,35 @@ body.hide-description #title-block-header .description {
   object-fit: cover;
 }
 
-// The name is the page's H1; reset the theme's heading margins so the header spacing stays compact.
-.profile-name {
-  display: block;
-  margin: 0 0 0.5rem;
-  color: #1a1a1a;
-  font-size: 2rem;
-  font-weight: 600;
-  line-height: 1.2;
-}
-
-.profile-role {
-  display: block;
-  font-size: 1.1rem;
-}
-
+// Research areas: one line separated by " · " (wraps naturally), smaller and muted.
 .profile-areas {
   display: block;
+  margin-bottom: 0.75rem;
   color: $text-muted;
+  font-size: 0.9rem;
+  line-height: 1.5;
 }
 
-.profile-links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem;
-  margin-top: 1.25rem;
+// Profile links: plain icon links stacked vertically; the block is centred, the links left-aligned so the
+// icons line up.
+.profile-links ul {
+  display: inline-block;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
 
-  p {
-    display: contents;
-  }
-
-  .btn {
-    padding: 0.3rem 0.85rem;
+  a {
+    display: inline-block;
+    padding: 0.25rem 0;
     font-size: 0.95rem;
   }
 
+  // Fixed-width icon box so all link texts start at the same point.
   .bi,
   .icon-wrap {
-    margin-right: 0.25rem;
+    display: inline-block;
+    width: 1.5em;
   }
 }
 
@@ -185,6 +235,28 @@ body.hide-description #title-block-header .description {
 .quarto-listing:not(:has(.list > *)) .listing-no-matching.d-none {
   display: block !important;
   color: $text-muted;
+}
+
+// Home page below Bootstrap's md breakpoint: one column (sidebar on top, text below); links sit in two columns
+// with 44px-tall tap targets.
+@media (max-width: 767.98px) {
+  .home-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .home-sidebar {
+    margin-bottom: 2rem;
+  }
+
+  .profile-links ul {
+    display: inline-grid;
+    grid-template-columns: repeat(2, auto);
+    column-gap: 1.75rem;
+
+    a {
+      padding: 0.55rem 0;
+    }
+  }
 }
 
 // Small screens
