@@ -18,7 +18,7 @@ readers. Raw HTML: a Markdown "#" heading would wrap the rest of the page in a s
 ![](images/profile.jpg){.profile-photo fig-alt="Portrait of William E. Echeverría Tigse"}
 
 <!-- "\ " is a non-breaking space: it keeps each "·" on the same line as the word before it when the text wraps. -->
-[Financialisation\ · International political economy\ · Innovation\ · Elite studies\ · Dollarisation\ · Econometrics\ · Geometric data analysis]{.profile-areas}
+[Financialisation\ · Technological change\ · Elite studies\ · Dollarisation\ · Econometrics\ · Geometric data analysis]{.profile-areas}
 
 ::: {.profile-links}
 - [[]{.bi .bi-envelope aria-hidden="true"} Email](mailto:echeverriatigse@uc.pt)
